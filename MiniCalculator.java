@@ -14,6 +14,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
 
 public class MiniCalculator extends JFrame implements ActionListener {
 
@@ -184,7 +185,16 @@ public class MiniCalculator extends JFrame implements ActionListener {
             result = -first % second;
         }
 
+        // Format the result to remove floating-point noise and trailing zeros
+        DecimalFormat formatter = new DecimalFormat("#.##########");
+        txtResult.setText(formatter.format(result));
+
         // Display the calculated result in the result field
         txtResult.setText(String.valueOf(result));
+    }
+
+    // Main driver to launch calculator window on the Swing event thread
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new MiniCalculator());
     }
 }
