@@ -37,4 +37,97 @@ public class MiniCalculator extends JFrame implements ActionListener {
 
     // Shared font applied to every control (black, size 14 per spec)
     private Font controlFont;
+
+    // Constructor: builds the window, creates all components, applies
+    // required design properties, registers the button listeners
+    public MiniCalculator() {
+        // Set up the window
+        super("Mini Calculator");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(300, 280);
+        setLocationRelativeTo(null); // window will be at the center of the screen
+
+        // Plain (non-bold) size 14 font shared by all controls
+        controlFont = new Font("SansSerif", Font.PLAIN, 14);
+
+        // Title label
+        lblTitle = new JLabel("Mini Calculator");
+        lblTitle.setFont(new Font("SansSerif", Font.PLAIN, 20));
+        lblTitle.setForeground(Color.BLACK);
+
+        // First number row
+        lblFirst = new JLabel("Enter First Number:");
+        txtFirst = new JTextField(8);
+        txtFirst.setText(""); // starts empty per the spec
+        txtFirst.setEditable(true); // user can type here
+
+        // Second number row
+        lblSecond = new JLabel("Enter Second Number:");
+        txtSecond = new JTextField(8);
+        txtSecond.setText(""); // starts empty per the spec
+        txtSecond.setEditable(true); // user can type here
+
+        // Operation buttons
+        btnAdd = new JButton("+");
+        btnSub = new JButton("-");
+        btnMul = new JButton("*");
+        btnDiv = new JButton("/");
+        btnRem = new JButton("Rem");
+
+        // Result row
+        lblResult = new JLabel("Result:");
+        txtResult = new JTextField(8);
+        txtResult.setEditable(false); // user cannot change result
+        txtResult.setForeground(Color.BLUE); // result text displays in blue
+
+        // Apply the shared black size 14 font and enable every control
+        JComponent[] controls = {lblFirst, txtFirst, lblSecond, txtSecond, lblResult, txtResult, btnAdd, btnSub, btnMul, btnDiv, btnRem};
+        for (JComponent c : controls) {
+            c.setFont(controlFont);
+            c.setEnabled(true);
+            // Result field keeps the blue color. Everything else is black.
+            if (c != txtResult) {
+                c.setForeground(Color.BLACK);
+            }
+        }
+
+        // Register this class as the listener for the five buttons
+        btnAdd.addActionListener(this);
+        btnSub.addActionListener(this);
+        btnMul.addActionListener(this);
+        btnDiv.addActionListener(this);
+        btnRem.addActionListener(this);
+
+        // Layout: stack the rows top to bottom
+        JPanel firstRow = new JPanel (new FlowLayout(FlowLayout.CENTER));
+        firstRow.add(lblFirst);
+        firstRow.add(txtFirst);
+
+        JPanel secondRow = new JPanel (new FlowLayout(FlowLayout.CENTER));
+        secondRow.add(lblSecond);
+        secondRow.add(txtSecond);
+
+        JPanel buttonRow = new JPanel (new FlowLayout(FlowLayout.CENTER));
+        buttonRow.add(btnAdd);
+        buttonRow.add(btnSub);
+        buttonRow.add(btnMul);
+        buttonRow.add(btnDiv);
+        buttonRow.add(btnRem);
+
+        JPanel resultRow = new JPanel (new FlowLayout(FlowLayout.CENTER));
+        resultRow.add(lblResult);
+        resultRow.add(txtResult);
+
+        // Main panel holds all rows in vertical grid format
+        JPanel mainPanel = new JPanel(new GridLayout(5, 1));
+        mainPanel.add(lblTitle);
+        mainPanel.add(firstRow);
+        mainPanel.add(secondRow);
+        mainPanel.add(buttonRow);
+        mainPanel.add(resultRow);
+
+        add(mainPanel);
+        setVisible(true);
+
+    }
 }
