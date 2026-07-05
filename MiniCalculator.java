@@ -130,4 +130,61 @@ public class MiniCalculator extends JFrame implements ActionListener {
         setVisible(true);
 
     }
+
+    // Handles all five operation buttons: validates the input fields,
+// performs the appropriate calculation, displays the result
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String firstText = txtFirst.getText().trim();
+        String secondText = txtSecond.getText().trim();
+
+        // Validation!! Blank checks come first!!
+        if (firstText.equals("")) {
+            JOptionPane.showMessageDialog(this, "The first number cannot be blank");
+            return;
+        }
+        if (secondText.equals("")) {
+            JOptionPane.showMessageDialog(this, "The second number cannot be blank");
+            return;
+        }
+
+        // Validation!! Numeric checks!!
+        double first;
+        double second;
+        try {
+            first = Double.parseDouble(firstText);
+        }  catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "The first number must only have digits");
+            return;
+        }
+        try {
+            second = Double.parseDouble(secondText);
+        }   catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "The second number must only have digits");
+            return;
+        }
+
+        // Validation!! Division by zero!!
+        if (e.getSource() == btnDiv && second == 0) {
+            JOptionPane.showMessageDialog(this, "Cannot divide by zero, change the second number");
+            return;
+        }
+
+        // All input is valid: perform the chosen operation
+        double result = 0;
+        if (e.getSource() == btnAdd) {
+            result = first + second;
+        } else if (e.getSource() == btnSub) {
+            result = first - second;
+        } else if (e.getSource() == btnMul) {
+            result = first * second;
+        } else if (e.getSource() == btnDiv) {
+            result = first / second;
+        } else if (e.getSource() == btnRem) {
+            result = -first % second;
+        }
+
+        // Display the calculated result in the result field
+        txtResult.setText(String.valueOf(result));
+    }
 }
