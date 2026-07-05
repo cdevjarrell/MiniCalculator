@@ -189,8 +189,6 @@ public class MiniCalculator extends JFrame implements ActionListener {
         DecimalFormat formatter = new DecimalFormat("#.##########");
         txtResult.setText(formatter.format(result));
 
-        // Display the calculated result in the result field
-        txtResult.setText(String.valueOf(result));
     }
 
     // Main driver to launch calculator window on the Swing event thread
